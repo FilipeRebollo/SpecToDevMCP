@@ -1,0 +1,15 @@
+# Which Datasphere tools the agent should use. Never put credentials here.
+datasphere:
+  # Name of your Datasphere server, as VS Code shows it. It can be installed globally.
+  server: datasphere
+  # Tool names of your Datasphere MCP server. Fill these in so the agent gets exact instructions.
+  tools:
+    search: null       # finds objects by name or description
+    definition: null   # returns columns, keys and logic of an object
+    lineage: null      # returns what an object reads from
+    data: null         # runs a read-only query
+    extra: []          # other read tools the agent needs
+  # Shorten responses before the model reads them. Definitions are stored in full and can be read again.
+  compact_responses: true
+  max_rows: 50         # rows of a query result shown to the model
+  # After changing the tool names, run 'dsp-spec sync' so that the editor offers only these tools.

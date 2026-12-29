@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dsp-spec-driver"
+version = "0.1.0"
+description = "MCP server that drives an AI agent through SAP Datasphere development, from FSD to tested delivery."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp>=2.4,<3",
+  "pyyaml>=6",
+  "cryptography>=42",
+  "pdfplumber>=0.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.6", "types-PyYAML", "reportlab>=4", "python-docx>=1.1"]
+
+[project.scripts]
+dsp-spec = "dsp_spec_driver.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dsp_spec_driver"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["SIM108", "E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber.*"]
+ignore_missing_imports = true

@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "dsp-spec-driver": {
+      "type": "stdio",
+      "command": "dsp-spec",
+      "args": [
+        "serve"
+      ]
+    }
+  }
+}

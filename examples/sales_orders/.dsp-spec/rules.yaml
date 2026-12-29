@@ -1,0 +1,31 @@
+
+sample: true
+layers:
+  - id: harmonization
+    spaces: [SALES_DEV]
+    reads_from: [source, harmonization]
+    source: {item: G1-S01.01, quote: harmonization layer cleans and combines source data}
+  - id: reporting
+    spaces: [SALES_DEV]
+    reads_from: [harmonization]
+    source: {item: G1-S01.03, quote: Reporting objects read from the harmonization layer}
+object_names:
+  - id: fact_view
+    type: graphical_view
+    semantic_usage: fact
+    pattern: "HL_F_[A-Z0-9_]+"
+    example: HL_F_SALES
+    source: {item: G1-S02.01, quote: start with HL_F_}
+  - id: analytic_model
+    type: analytic_model
+    pattern: "RL_AM_[A-Z0-9_]+"
+    source: {item: G1-S02.02, quote: Analytic models start with RL_AM_}
+column_names:
+  - id: capitals
+    pattern: "[A-Z0-9_]+"
+    source: {item: G1-S03.01, quote: "capital letters, digits and underscores"}
+not_checkable:
+  - guideline: The reporting layer holds analytic models only.
+    source: {item: G1-S01.02, quote: reporting layer holds analytic models only}
+  - guideline: Business names are clear.
+    source: {item: G1-S04.01, quote: Business names are clear}

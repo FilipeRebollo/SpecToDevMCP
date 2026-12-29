@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sales Orders: solution diagram</title><style>
+:root{color-scheme:light dark;--bg:#fafbfc;--panel:#fff;--ink:#1b2430;--soft:#566273;--line:#d5dbe3;--edge:#7b8798;
+--source:#6b7686;--reused:#0f7b5f;--new:#1f5fbf;--node:#1f5fbf}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--panel:#1b2129;--ink:#e8edf3;--soft:#a3afbd;--line:#333d49;--edge:#8290a2;
+--source:#9aa6b5;--reused:#4cc79f;--new:#79aef5;--node:#79aef5}}
+*{box-sizing:border-box}body{margin:0;padding:28px clamp(16px,3vw,44px) 60px;background:var(--bg);color:var(--ink);
+font:15px/1.5 system-ui,"Segoe UI",sans-serif}h1{font-size:25px;margin:0 0 4px}h2{font-size:19px;margin:44px 0 10px}
+h3{font-size:15px;margin:22px 0 8px}p{margin:4px 0 14px;max-width:75ch;color:var(--soft)}
+.scroll{overflow-x:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+svg{display:block;font-family:inherit}svg text{fill:var(--ink);font-size:12px}
+.box{fill:var(--panel);stroke:var(--line)}.source .bar{fill:var(--source)}.reused .bar{fill:var(--reused)}
+.new .bar,.node .bar{fill:var(--new)}svg .title{font-weight:650;font-size:13px}svg .sub,svg .name{fill:var(--soft)}
+svg .sub{font-size:11.5px}svg .port{font-size:11.5px}svg .layer{font-weight:650;fill:var(--soft);font-size:13px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.4}.dashed{stroke-dasharray:5 4}.tip{fill:var(--edge)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0;padding:0;list-style:none;color:var(--soft);font-size:13.5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;vertical-align:top;padding:7px 10px;
+border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600;white-space:nowrap}
+@media print{body{padding:0}.scroll{overflow:visible;border:0}}
+</style></head><body>
+<h1>Sales Orders: solution diagram</h1><p>1 new object(s), 3 reused.</p><ul class="legend"><li><i style="background:var(--source)"></i>Source table</li><li><i style="background:var(--reused)"></i>Reused view or model</li><li><i style="background:var(--new)"></i>New object</li><li>Solid line: data flow</li><li>Dashed line: association</li><li>N:1 means many rows match one row</li></ul><div class="scroll"><svg viewBox="-8 -4 666 386" width="666" role="img" aria-label="Solution diagram">
+<defs><marker id="aSolutiondiagram" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="tip"/></marker></defs>
+<text x="0" y="14" class="layer">Sources and reused objects</text>
+<text x="380" y="14" class="layer">Harmonization</text>
+<path d="M270.0 180.0C325.0 180.0 325.0 222.0 379.0 222.0" class="edge" marker-end="url(#aSolutiondiagram)"/>
+<path d="M270.0 58.0C325.0 58.0 325.0 240.0 379.0 240.0" class="edge" marker-end="url(#aSolutiondiagram)"/>
+<path d="M270.0 302.0C325.0 302.0 325.0 258.0 379.0 258.0" class="edge" marker-end="url(#aSolutiondiagram)"/>
+<g class="card source" transform="translate(0.0 34.0)"><title>VBAK</title>
+<rect width="270" height="96" rx="7" class="box"/><rect width="5" height="96" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">VBAK</text>
+<text x="16" y="38" class="sub">local table, reused</text>
+<text x="16" y="61" class="fact"><title>SALES_DEV</title><tspan class="name">Space</tspan> SALES_DEV</text>
+<text x="16" y="79" class="fact"><title>VBELN</title><tspan class="name">Keys</tspan> VBELN</text>
+</g>
+<g class="card source" transform="translate(0.0 156.0)"><title>VBAP</title>
+<rect width="270" height="96" rx="7" class="box"/><rect width="5" height="96" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">VBAP</text>
+<text x="16" y="38" class="sub">local table, reused</text>
+<text x="16" y="61" class="fact"><title>SALES_DEV</title><tspan class="name">Space</tspan> SALES_DEV</text>
+<text x="16" y="79" class="fact"><title>VBELN, POSNR</title><tspan class="name">Keys</tspan> VBELN, POSNR</text>
+</g>
+<g class="card source" transform="translate(0.0 278.0)"><title>KNA1</title>
+<rect width="270" height="96" rx="7" class="box"/><rect width="5" height="96" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">KNA1</text>
+<text x="16" y="38" class="sub">local table, reused</text>
+<text x="16" y="61" class="fact"><title>SALES_DEV</title><tspan class="name">Space</tspan> SALES_DEV</text>
+<text x="16" y="79" class="fact"><title>KUNNR</title><tspan class="name">Keys</tspan> KUNNR</text>
+</g>
+<g class="card new" transform="translate(380.0 129.0)"><title>HL_F_SALES_ORDER_ITEMS</title>
+<rect width="270" height="150" rx="7" class="box"/><rect width="5" height="150" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">HL_F_SALES_ORDER_ITEMS</text>
+<text x="16" y="38" class="sub">new graphical view, fact</text>
+<text x="16" y="61" class="fact"><title>One row per sales order and order item</title><tspan class="name">Grain</tspan> One row per sales order and order …</text>
+<text x="16" y="79" class="fact"><title>SALES_ORDER, ORDER_ITEM</title><tspan class="name">Keys</tspan> SALES_ORDER, ORDER_ITEM</text>
+<text x="16" y="97" class="port"><title>base: VBAP</title>base: VBAP</text>
+<text x="16" y="115" class="port"><title>inner join N:1: VBAK</title>inner join N:1: VBAK</text>
+<text x="16" y="133" class="port"><title>left join N:1: KNA1</title>left join N:1: KNA1</text>
+</g>
+</svg></div><h2>New objects</h2><div class="scroll"><table><thead><tr><th>Object</th><th>Business name</th><th>Layer</th><th>Space</th><th>Grain</th><th>Keys</th><th>Sources</th></tr></thead><tbody><tr><td>HL_F_SALES_ORDER_ITEMS</td><td>Sales Order Items</td><td>harmonization</td><td>SALES_DEV</td><td>One row per sales order and order item</td><td>SALES_ORDER, ORDER_ITEM</td><td>VBAP (base); VBAK (inner join N:1); KNA1 (left join N:1)</td></tr></tbody></table></div>
+</body></html>

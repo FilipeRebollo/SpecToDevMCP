@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(dsp-spec approve:*)",
+      "Bash(dsp-spec init:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "dsp-spec hook session-start --style claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "dsp-spec hook pre-tool --style claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "dsp-spec hook post-tool --style claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Example of .dsp-spec/rules.yaml. The names below are invented. Do not use them as customer rules.
+# The agent drafts rules.yaml from your registered guidelines, and you approve it.
+# Every rule must quote the guideline item it comes from.
+sample: true                       # true only for sample rules; shown as a warning when you approve
+layers:
+  - id: harmonization
+    description: Clean and align source data
+    spaces: [SALES_DEV]            # leave empty to allow any space
+    reads_from: [source]           # layer ids, or 'source' for existing objects; leave out to allow all
+    source: {item: G1-S02.01, quote: "text copied from the guideline"}
+object_names:
+  - id: view_prefix
+    type: graphical_view           # graphical_view or analytic_model; leave out for both
+    layer: harmonization           # leave out for all layers
+    semantic_usage: fact           # leave out for all
+    pattern: "HL_F_[A-Z0-9_]+"     # regular expression for the full name
+    example: HL_F_SALES
+    source: {item: G1-S03.01, quote: "text copied from the guideline"}
+column_names:
+  - id: measure_prefix
+    role: measure                  # key, attribute, measure or technical; leave out for all
+    pattern: "M_[A-Z0-9_]+"
+    source: {item: G1-S04.02, quote: "text copied from the guideline"}
+not_checkable:                     # guidelines that code cannot check; you review these yourself
+  - guideline: Use clear business names
+    source: {item: G1-S05.01, quote: "text copied from the guideline"}

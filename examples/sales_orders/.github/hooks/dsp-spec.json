@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "command": "dsp-spec hook session-start --style copilot",
+        "timeoutSec": 20
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "dsp-spec hook pre-tool --style copilot",
+        "timeoutSec": 20
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "command": "dsp-spec hook post-tool --style copilot",
+        "timeoutSec": 20
+      }
+    ]
+  }
+}

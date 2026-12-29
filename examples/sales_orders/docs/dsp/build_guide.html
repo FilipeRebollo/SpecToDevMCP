@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sales Orders: build guide</title><style>
+:root{color-scheme:light dark;--bg:#fafbfc;--panel:#fff;--ink:#1b2430;--soft:#566273;--line:#d5dbe3;--edge:#7b8798;
+--source:#6b7686;--reused:#0f7b5f;--new:#1f5fbf;--node:#1f5fbf}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--panel:#1b2129;--ink:#e8edf3;--soft:#a3afbd;--line:#333d49;--edge:#8290a2;
+--source:#9aa6b5;--reused:#4cc79f;--new:#79aef5;--node:#79aef5}}
+*{box-sizing:border-box}body{margin:0;padding:28px clamp(16px,3vw,44px) 60px;background:var(--bg);color:var(--ink);
+font:15px/1.5 system-ui,"Segoe UI",sans-serif}h1{font-size:25px;margin:0 0 4px}h2{font-size:19px;margin:44px 0 10px}
+h3{font-size:15px;margin:22px 0 8px}p{margin:4px 0 14px;max-width:75ch;color:var(--soft)}
+.scroll{overflow-x:auto;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+svg{display:block;font-family:inherit}svg text{fill:var(--ink);font-size:12px}
+.box{fill:var(--panel);stroke:var(--line)}.source .bar{fill:var(--source)}.reused .bar{fill:var(--reused)}
+.new .bar,.node .bar{fill:var(--new)}svg .title{font-weight:650;font-size:13px}svg .sub,svg .name{fill:var(--soft)}
+svg .sub{font-size:11.5px}svg .port{font-size:11.5px}svg .layer{font-weight:650;fill:var(--soft);font-size:13px}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.4}.dashed{stroke-dasharray:5 4}.tip{fill:var(--edge)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0;padding:0;list-style:none;color:var(--soft);font-size:13.5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;vertical-align:top;padding:7px 10px;
+border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600;white-space:nowrap}
+@media print{body{padding:0}.scroll{overflow:visible;border:0}}
+</style></head><body>
+<h1>Sales Orders: build guide</h1><p>Build the views in this order. Follow table 1 from top to bottom, then check the output.</p>
+<h2>HL_F_SALES_ORDER_ITEMS</h2><p>Sales Order Items. One row per sales order and order item</p>
+<div class="scroll"><svg viewBox="-8 -4 2566 298" width="2566" role="img" aria-label="Nodes of HL_F_SALES_ORDER_ITEMS">
+<defs><marker id="aNodesofHL_F_SALES_ORDER_ITEMS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="tip"/></marker></defs>
+<path d="M270.0 24.0C325.0 24.0 325.0 98.0 379.0 98.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M650.0 98.0C705.0 98.0 705.0 86.0 759.0 86.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M270.0 128.0C325.0 128.0 325.0 180.0 380.0 180.0H650.0C705.0 180.0 705.0 86.0 759.0 86.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M1030.0 86.0C1085.0 86.0 1085.0 101.0 1139.0 101.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M270.0 232.0C325.0 232.0 325.0 210.0 380.0 210.0H650.0C705.0 210.0 705.0 222.0 760.0 222.0H1030.0C1085.0 222.0 1085.0 101.0 1139.0 101.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M1410.0 101.0C1465.0 101.0 1465.0 128.0 1519.0 128.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M1790.0 128.0C1845.0 128.0 1845.0 119.0 1899.0 119.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<path d="M2170.0 119.0C2225.0 119.0 2225.0 119.0 2279.0 119.0" class="edge" marker-end="url(#aNodesofHL_F_SALES_ORDER_ITEMS)"/>
+<g class="card source" transform="translate(0.0 0.0)"><title>1. Items</title>
+<rect width="270" height="78" rx="7" class="box"/><rect width="5" height="78" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">1. Items</text>
+<text x="16" y="38" class="sub">Source</text>
+<text x="16" y="61" class="fact"><title>Add VBAP (SALES_DEV, existing object)</title><tspan class="name"></tspan> Add VBAP (SALES_DEV, existing object)</text>
+</g>
+<g class="card node" transform="translate(380.0 74.0)"><title>2. Not_Rejected</title>
+<rect width="270" height="78" rx="7" class="box"/><rect width="5" height="78" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">2. Not_Rejected</text>
+<text x="16" y="38" class="sub">Filter</text>
+<text x="16" y="61" class="fact"><title>Expression: ABGRU IS NULL OR ABGRU = &#x27;&#x27;</title><tspan class="name"></tspan> Expression: ABGRU IS NULL OR ABGRU = &#x27;&#x27;</text>
+</g>
+<g class="card source" transform="translate(0.0 104.0)"><title>3. Header</title>
+<rect width="270" height="78" rx="7" class="box"/><rect width="5" height="78" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">3. Header</text>
+<text x="16" y="38" class="sub">Source</text>
+<text x="16" y="61" class="fact"><title>Add VBAK (SALES_DEV, existing object)</title><tspan class="name"></tspan> Add VBAK (SALES_DEV, existing object)</text>
+</g>
+<g class="card node" transform="translate(760.0 62.0)"><title>4. Join_Header</title>
+<rect width="270" height="132" rx="7" class="box"/><rect width="5" height="132" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">4. Join_Header</text>
+<text x="16" y="38" class="sub">Join</text>
+<text x="16" y="61" class="fact"><title>INNER JOIN</title><tspan class="name"></tspan> INNER JOIN</text>
+<text x="16" y="79" class="fact"><title>Not_Rejected.VBELN = Header.VBELN</title><tspan class="name"></tspan> Not_Rejected.VBELN = Header.VBELN</text>
+<text x="16" y="97" class="fact"><title>Cardinality: MANY TO ONE</title><tspan class="name"></tspan> Cardinality: MANY TO ONE</text>
+<text x="16" y="115" class="fact"><title>Leave out the duplicate right-side columns: VBELN</title><tspan class="name"></tspan> Leave out the duplicate right-side colu…</text>
+</g>
+<g class="card source" transform="translate(0.0 208.0)"><title>5. Customer</title>
+<rect width="270" height="78" rx="7" class="box"/><rect width="5" height="78" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">5. Customer</text>
+<text x="16" y="38" class="sub">Source</text>
+<text x="16" y="61" class="fact"><title>Add KNA1 (SALES_DEV, existing object)</title><tspan class="name"></tspan> Add KNA1 (SALES_DEV, existing object)</text>
+</g>
+<g class="card node" transform="translate(1140.0 77.0)"><title>6. Join_Customer</title>
+<rect width="270" height="132" rx="7" class="box"/><rect width="5" height="132" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">6. Join_Customer</text>
+<text x="16" y="38" class="sub">Join</text>
+<text x="16" y="61" class="fact"><title>LEFT JOIN</title><tspan class="name"></tspan> LEFT JOIN</text>
+<text x="16" y="79" class="fact"><title>Join_Header.KUNNR = Customer.KUNNR</title><tspan class="name"></tspan> Join_Header.KUNNR = Customer.KUNNR</text>
+<text x="16" y="97" class="fact"><title>Cardinality: MANY TO ONE</title><tspan class="name"></tspan> Cardinality: MANY TO ONE</text>
+<text x="16" y="115" class="fact"><title>Leave out the duplicate right-side columns: KUNNR</title><tspan class="name"></tspan> Leave out the duplicate right-side colu…</text>
+</g>
+<g class="card node" transform="translate(1520.0 104.0)"><title>7. Net_Value</title>
+<rect width="270" height="78" rx="7" class="box"/><rect width="5" height="78" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">7. Net_Value</text>
+<text x="16" y="38" class="sub">Calculated Columns</text>
+<text x="16" y="61" class="fact"><title>NET_VALUE [DECIMAL(15,2)] = KWMENG * NETPR</title><tspan class="name"></tspan> NET_VALUE [DECIMAL(15,2)] = KWMENG * NE…</text>
+</g>
+<g class="card node" transform="translate(1900.0 95.0)"><title>8. Fields</title>
+<rect width="270" height="96" rx="7" class="box"/><rect width="5" height="96" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">8. Fields</text>
+<text x="16" y="38" class="sub">Projection</text>
+<text x="16" y="61" class="fact"><title>Keep only the listed fields</title><tspan class="name"></tspan> Keep only the listed fields</text>
+<text x="16" y="79" class="fact"><title>Rename: VBELN to SALES_ORDER, POSNR to ORDER_ITEM, ERDAT to ORDER_DATE, KUNNR to CUSTOMER, LAND1 to CUSTOMER_COUNTRY, KWMENG to QUANTITY</title><tspan class="name"></tspan> Rename: VBELN to SALES_ORDER, POSNR to …</text>
+</g>
+<g class="card reused" transform="translate(2280.0 95.0)"><title>HL_F_SALES_ORDER_ITEMS</title>
+<rect width="270" height="96" rx="7" class="box"/><rect width="5" height="96" rx="2.5" class="bar"/>
+<text x="16" y="21" class="title">HL_F_SALES_ORDER_ITEMS</text>
+<text x="16" y="38" class="sub">Output</text>
+<text x="16" y="61" class="fact"><title>7 exposed</title><tspan class="name">Fields</tspan> 7 exposed</text>
+<text x="16" y="79" class="fact"><title>SALES_ORDER, ORDER_ITEM</title><tspan class="name">Keys</tspan> SALES_ORDER, ORDER_ITEM</text>
+</g>
+</svg></div>
+<h3>1. Nodes, in build order</h3>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Node</th><th>Type</th><th>Input</th><th>Rules</th><th>Fields out</th></tr></thead><tbody><tr><td>1</td><td>Items</td><td>Source</td><td>-</td><td>Add VBAP (SALES_DEV, existing object)</td><td>VBELN, POSNR, KWMENG, NETPR, ABGRU</td></tr><tr><td>2</td><td>Not_Rejected</td><td>Filter</td><td>Items</td><td>Expression: ABGRU IS NULL OR ABGRU = &#x27;&#x27;</td><td>Same as input</td></tr><tr><td>3</td><td>Header</td><td>Source</td><td>-</td><td>Add VBAK (SALES_DEV, existing object)</td><td>VBELN, ERDAT, KUNNR</td></tr><tr><td>4</td><td>Join_Header</td><td>Join</td><td>Left: Not_Rejected. Right: Header</td><td>INNER JOIN. Not_Rejected.VBELN = Header.VBELN. Cardinality: MANY TO ONE. Leave out the duplicate right-side columns: VBELN</td><td>VBELN, POSNR, KWMENG, NETPR, ABGRU, ERDAT, KUNNR</td></tr><tr><td>5</td><td>Customer</td><td>Source</td><td>-</td><td>Add KNA1 (SALES_DEV, existing object)</td><td>KUNNR, NAME1, LAND1</td></tr><tr><td>6</td><td>Join_Customer</td><td>Join</td><td>Left: Join_Header. Right: Customer</td><td>LEFT JOIN. Join_Header.KUNNR = Customer.KUNNR. Cardinality: MANY TO ONE. Leave out the duplicate right-side columns: KUNNR</td><td>VBELN, POSNR, KWMENG, NETPR, ABGRU, ERDAT, KUNNR, NAME1, LAND1</td></tr><tr><td>7</td><td>Net_Value</td><td>Calculated Columns</td><td>Join_Customer</td><td>NET_VALUE [DECIMAL(15,2)] = KWMENG * NETPR</td><td>Same as input, plus NET_VALUE</td></tr><tr><td>8</td><td>Fields</td><td>Projection</td><td>Net_Value</td><td>Keep only the listed fields. Rename: VBELN to SALES_ORDER, POSNR to ORDER_ITEM, ERDAT to ORDER_DATE, KUNNR to CUSTOMER, LAND1 to CUSTOMER_COUNTRY, KWMENG to QUANTITY</td><td>SALES_ORDER, ORDER_ITEM, ORDER_DATE, CUSTOMER, CUSTOMER_COUNTRY, QUANTITY, NET_VALUE</td></tr></tbody></table></div>
+<h3>2. Output node settings</h3>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td>Technical name</td><td>HL_F_SALES_ORDER_ITEMS</td></tr><tr><td>Business name</td><td>Sales Order Items</td></tr><tr><td>Space and layer</td><td>SALES_DEV, harmonization</td></tr><tr><td>Semantic usage</td><td>Fact</td></tr><tr><td>Grain</td><td>One row per sales order and order item</td></tr><tr><td>Keys</td><td>SALES_ORDER, ORDER_ITEM</td></tr><tr><td>Persistence</td><td>Do not persist</td></tr></tbody></table></div>
+<h3>3. Output fields</h3>
+<div class="scroll"><table><thead><tr><th>#</th><th>Technical name</th><th>Business name</th><th>Type</th><th>Role</th><th>Key</th><th>Exposed</th><th>Comes from</th><th>FSD trace</th></tr></thead><tbody><tr><td>1</td><td>SALES_ORDER</td><td>Sales Order</td><td>NVARCHAR(10)</td><td>key</td><td>Yes</td><td>Yes</td><td>VBAP.VBELN</td><td>R-001 (S02.01)</td></tr><tr><td>2</td><td>ORDER_ITEM</td><td>Order Item</td><td>NVARCHAR(6)</td><td>key</td><td>Yes</td><td>Yes</td><td>VBAP.POSNR</td><td>R-002 (S02.02)</td></tr><tr><td>3</td><td>ORDER_DATE</td><td>Order Date</td><td>DATE</td><td>attribute</td><td>-</td><td>Yes</td><td>VBAK.ERDAT</td><td>R-003 (S02.03)</td></tr><tr><td>4</td><td>CUSTOMER</td><td>Customer</td><td>NVARCHAR(10)</td><td>attribute</td><td>-</td><td>Yes</td><td>VBAK.KUNNR</td><td>R-004 (S02.04)</td></tr><tr><td>5</td><td>CUSTOMER_COUNTRY</td><td>Customer Country</td><td>NVARCHAR(3)</td><td>attribute</td><td>-</td><td>Yes</td><td>KNA1.LAND1</td><td>R-005 (S02.05)</td></tr><tr><td>6</td><td>QUANTITY</td><td>Quantity</td><td>DECIMAL(15,3)</td><td>measure</td><td>-</td><td>Yes</td><td>VBAP.KWMENG</td><td>R-006 (S02.06)</td></tr><tr><td>7</td><td>NET_VALUE</td><td>Net Value</td><td>DECIMAL(15,2)</td><td>measure</td><td>-</td><td>Yes</td><td>= KWMENG * NETPR</td><td>R-007 (S02.07)</td></tr></tbody></table></div>
+</body></html>
