@@ -73,11 +73,17 @@ def requirements(state: State) -> str:
         result = ", ".join(by_item.get(i.id, [])) or (f"Skipped: {i.dismissed_reason}" if state.is_dismissed(i) else "OPEN")
         matrix.append([i.id, titles.get(i.section_id, ""), i.text, result])
     skipped = [i for i in state.fsd_items.values() if state.is_dismissed(i)]
+    left_out: list[list[object]] = [
+        [subject, ", ".join(detail["columns"]) or "-", ", ".join(detail["values"]) or "-"]
+        for subject, detail in state.store.logged("table_parts_left_out")
+    ]
     return "\n\n".join([
         *_head(state, "requirements and traceability", "requirements"),
         f"{len(state.fsd_items)} FSD items: {len(state.fsd_items) - len(state.open_items) - len(skipped)} covered, {len(skipped)} skipped, {len(state.open_items)} open.",
         "## Skipped FSD items\n\nCheck these first. Nothing will be built for them.",
         table(["Item", "Text", "Reason"], [[i.id, i.text, i.dismissed_reason] for i in skipped]) if skipped else "None.",
+        *(["## Table columns and values left out\n\nThe agent read these as not asking for anything. Check them too.",
+           table(["Rows", "Columns", "Values that state no rule"], left_out)] if left_out else []),
         "## Requirements",
         table(["ID", "Type", "Requirement", "Priority", "Origin", "Quote", "Designed in", "Test"], rows) if rows else "None yet.",
         "## FSD traceability",

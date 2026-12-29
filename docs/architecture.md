@@ -121,7 +121,7 @@ Fifteen tools. All inputs are strict: unknown fields are rejected. Every respons
 | `get_status` | none | Counts per phase, coverage, open questions, stale items |
 | `get_items` | kind, up to 20 IDs | Full text of those items only. Kind `node_sheet` returns the build table of one view |
 | `register_document` | path in the project folder, FSD or guideline | Sections and item counts; on a new version, what changed |
-| `save_requirements` | requirements, dismissed items | Saved IDs, rejected entries, open items left |
+| `save_requirements` | requirements, field tables, dismissed items | Saved IDs, rejected entries, open items left, the next batch of items |
 | `save_question` | text, options, blocking, affected items | Question ID |
 | `save_decision` | context, options, choice, reason, requirements | Decision ID, status "proposed" |
 | `record_discovery` | requirement, object names, verdicts. Full evidence only when hooks are off | Evidence ID, capture status |

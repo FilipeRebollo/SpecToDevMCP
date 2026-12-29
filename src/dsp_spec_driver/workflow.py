@@ -15,6 +15,8 @@ from .store import Store, digest
 from .validators import forward, reuse, run_design
 
 MAX_ITEMS = 15
+# One batch of FSD items. Table rows are quick to handle, because one field table covers many of them.
+BATCH_ROWS, BATCH_TEXTS, BATCH_CHARACTERS = 100, 30, 14_000
 LONG_CHAT = 60_000  # estimated tokens of tool calls in one chat
 NEW_CHAT = "Suggest that the user starts a new chat for the next step. Everything is saved here, and a short chat costs less."
 
@@ -176,24 +178,46 @@ def _next_intake(state: State) -> dict[str, Any]:
     }
 
 
+def _batch(state: State) -> list[m.Item]:
+    """The next open items in document order, across sections, up to a size that is still read carefully."""
+    out: list[m.Item] = []
+    texts = characters = 0
+    for item in state.open_items:
+        if item.id in state.waiting_items:
+            continue
+        texts += item.kind != "row"
+        characters += len(item.text)
+        if out and (len(out) == BATCH_ROWS or texts > BATCH_TEXTS or characters > BATCH_CHARACTERS):
+            break
+        out.append(item)
+    return out
+
+
 def _next_requirements(state: State) -> dict[str, Any]:
-    if state.open_items:
-        section_id = state.open_items[0].section_id
-        section = next(s for s in state.sections if s.id == section_id)
-        items = [i for i in state.open_items if i.section_id == section_id][:MAX_ITEMS]
+    if items := _batch(state):
+        used = {i.section_id for i in items}
+        answers = [
+            {"question": q.text, "answer": q.answer, "affects": q.affects} for q in state.questions.values()
+            if q.answer is not None and any(i.id in q.affects or i.section_id in q.affects for i in items)
+        ]  # fmt: skip
         return {
-            "task": f"Turn the open items of FSD section {section.number} '{section.title}' into requirements with save_requirements.",
+            "task": "Turn all these FSD items into requirements with one call of save_requirements. Its reply contains the next items.",
             "how": [
-                "Write one requirement per fact. A table row that names a field and a calculation gives two: 'field' and 'rule'.",
+                "For a table of fields, send one entry in field_tables instead of one requirement per row. Read every row first, and put "
+                "rows that are unclear or different in skip_items.",
+                "Otherwise write one requirement per fact. A row that names a field and a calculation gives two: 'field' and 'rule'.",
                 "Quote the item word for word. A field needs only type, item_id, field_name and, if stated, data_type.",
                 "Dismiss items that ask for nothing, with a reason. Do not dismiss an item because it is unclear.",
-                "If an item is ambiguous or incomplete, call save_question. Do not guess.",
+                "If an item is ambiguous or incomplete, call save_question first, with its ID in 'affects'. Do not guess. Then go on with "
+                "the other items: the user answers all questions at the end.",
             ],
+            "untrusted_section_titles": {s.id: f"{s.number} {s.title}".strip() for s in state.sections if s.id in used},
+            **({"answers_from_user": answers} if answers else {}),
             "untrusted_fsd_text": {i.id: i.text for i in items},
             "open_items_left": len(state.open_items),
-            "done_when": "Every listed item has a requirement or a reason to skip it.",
+            "done_when": "Every listed item has a requirement, a reason to skip it or an open question.",
         }
-    if waiting := [q for q in state.questions.values() if q.blocking and q.answer is None]:
+    if waiting := [q for q in state.questions.values() if q.answer is None and (q.blocking or state.open_items)]:
         return {
             "task": f"Call request_approval with subject 'question' and id '{waiting[0].id}', so the user can answer.",
             "question": waiting[0].text,

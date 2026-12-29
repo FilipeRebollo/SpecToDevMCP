@@ -53,6 +53,12 @@ class State:
     def open_items(self) -> list[m.Item]:
         return [i for i in self.fsd_items.values() if i.id not in self.covered_items and not self.is_dismissed(i)]
 
+    @cached_property
+    def waiting_items(self) -> set[str]:
+        """Open items that an unanswered question names. They wait, so that the work on other items can go on."""
+        named = {i for q in self.questions.values() if q.answer is None for i in q.affects}
+        return {i.id for i in self.open_items if i.id in named or i.section_id in named}
+
     # --- rules ---
 
     @cached_property

@@ -235,7 +235,7 @@ def test_a_change_can_add_and_delete(store: Store) -> None:
 async def test_tool_definitions_stay_small_and_valid(project: Path) -> None:
     tools = await server.mcp.list_tools()
     assert len(tools) == 15
-    assert sum(len(json.dumps({"n": t.name, "d": t.description, "s": t.input_schema})) for t in tools) < 19_000  # a guard against growth; it was 24,900 before trimming
+    assert sum(len(json.dumps({"n": t.name, "d": t.description, "s": t.input_schema})) for t in tools) < 20_500  # a guard against growth; field_tables added 1,150 and saves far more
     for t in tools:
         defined = set(t.input_schema.get("$defs", {}))
         used = {r.split('"')[0] for r in json.dumps(t.input_schema).split("#/$defs/")[1:]}

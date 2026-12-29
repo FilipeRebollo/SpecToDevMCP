@@ -75,6 +75,8 @@ You find them in `docs/dsp/build_guide.html` and `docs/dsp/build_guide.md`. The 
 | `SELECT *` queries | Refused, with a hint to name columns or to aggregate |
 | Definitions of tools you do not use | `dsp-spec sync` offers only the Datasphere tools named in `config.yaml` |
 | Skills that load again and again | The server sends the rules a task needs. `dsp-spec sync --quiet-skills` stops registered guideline skills from loading by themselves. Add skill names to quiet others |
+| Writing one requirement per table row | Copilot names the columns once and the server creates the requirements, with exact quotes. Up to 100 rows per call |
+| Asking for the next task after each batch of FSD items | The reply to `save_requirements` already contains the next batch |
 | Correcting a design | Only the correction is sent, not the whole object |
 | Long chats | The agent suggests a new chat after each phase and when a chat gets long |
 
@@ -151,6 +153,7 @@ More detail is in [docs/architecture.md](docs/architecture.md), and the sources 
 | Copilot does not see the Datasphere tools | Check that the global server is running and that its name matches `datasphere.server`. In Copilot sessions, global servers are read from `~/.copilot/mcp-config.json`. VS Code can pass on servers from its own `mcp.json`, but not those that use `${input:...}` |
 | "No dsp-spec project found" | The editor started the server in another folder. In the MCP configuration, set the arguments to `["serve", "--project", "<full path>"]` |
 | Datasphere calls are refused | The agent must call `get_next_action` first in each session |
+| Reading the FSD takes long | Almost all of that time is the model writing. Start a new chat if the current one is long: nothing is lost. Unclear items wait for your answer at the end and do not hold up the others |
 | Everything is marked "claimed" | Hooks are not running. Check that the folder is trusted and that `datasphere.server` in `config.yaml` matches the name in the MCP configuration |
 | Lost passphrase or key | Approvals can no longer be signed. Back up the key file that `init` names |
 | Work on another computer | `state.db` is not in Git. Copy it together with the key file |

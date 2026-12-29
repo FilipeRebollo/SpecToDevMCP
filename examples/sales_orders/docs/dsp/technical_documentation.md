@@ -50,6 +50,6 @@ flowchart LR
 | rules | sample.user | 2026-12-29 | in chat |
 | waiver:R-014 | sample.user | 2026-12-29 | signed |
 
-Approval key fingerprint: `70e0f1615bfbc742`. If it changes in Git without a reason you know, approvals may have been forged.
+Approval key fingerprint: `a4aa63fb3b59d35c`. If it changes in Git without a reason you know, approvals may have been forged.
 
 Related documents: [requirements](requirements.md), [solution design](solution_design.md), [build guide](build_guide.md), [decisions](decisions_and_questions.md), [test report](test_report.md).

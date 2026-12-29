@@ -91,12 +91,73 @@ def register_document(store: Store, path: str, kind: Literal["fsd", "guideline"]
 # --- requirements ---
 
 
+def _read_row(text: str, columns: list[str]) -> tuple[dict[str, str], list[str]]:
+    """Cells of the named columns, and the parts of the row that belong to none of them."""
+    cells: dict[str, str] = {}
+    unknown = []
+    for part in text.split(" | "):
+        column = next((c for c in sorted(columns, key=len, reverse=True) if part.startswith(f"{c}: ") and c not in cells), None)
+        if column:
+            cells[column] = part[len(column) + 2 :]
+        else:
+            unknown.append(part)
+    return cells, unknown
+
+
+def _expand_table(state: State, table: m.FieldTable) -> tuple[list[m.RequirementIn], list[Finding]]:
+    """Requirements for the open rows of a field table. A row is left open if any part of it is not accounted for."""
+    ends = [state.fsd_items.get(i) for i in (table.first_item, table.last_item)]
+    first, last = ends
+    if not first or not last or first.section_id != last.section_id or first.order > last.order:
+        raise DriverError(f"'{table.first_item}' to '{table.last_item}' is not a range of items in one FSD section.")
+    columns = [table.name_column, *table.type_columns, *table.rule_columns, *table.ignore_columns]
+    if len(set(columns)) != len(columns):
+        raise DriverError("Name each column only once in a field table.")
+    skip = state.waiting_items | set(table.skip_items)
+    no_rule = {normalize(v).lower() for v in table.no_rule_values} | {"-", "–", "n/a"}
+    out: list[m.RequirementIn] = []
+    problems: dict[str, list[str]] = {}
+    for item in state.open_items:
+        if not first.order <= item.order <= last.order or item.id in skip:
+            continue
+        cells, unknown = _read_row(item.text, columns)
+        name = cells.get(table.name_column, "")
+        kind = " ".join(cells[c] for c in table.type_columns if c in cells)
+        rules = [(c, cells[c]) for c in table.rule_columns if c in cells and cells[c].lower() not in no_rule]
+        if item.kind != "row" or not name:
+            problem = f"No cell '{table.name_column}' in this item."
+        elif unknown:
+            headers = sorted({p.split(": ")[0][:60] if ": " in p else "text without a header" for p in unknown})
+            problem = f"These columns are in none of the lists: {', '.join(headers)}."
+        elif len(name) > 128 or len(kind) > 60 or any(not 3 <= len(cell) <= 500 for _, cell in rules):
+            problem = "A cell is too long, or too short to be a rule."
+        else:
+            found: list[dict[str, Any]] = [{"type": "field", "field_name": name, "data_type": kind or None}]
+            found += [{"type": "rule", "statement": f"{name}, {c}: {cell}", "quote": cell} for c, cell in rules]
+            out += [m.RequirementIn.model_validate({**f, "item_id": item.id}) for f in found]
+            continue
+        problems.setdefault(problem, []).append(item.id)
+    action = "Name the column in type_columns, rule_columns or ignore_columns, or save these rows one by one."
+    return out, [Finding(rule="forward.field_table", item=", ".join(ids), reason=p, next_action=action) for p, ids in problems.items()]
+
+
 def save_requirements(
-    store: Store, requirements: list[m.RequirementIn], dismissed: list[m.DismissedItems], remove: list[str]
-) -> dict[str, Any]:
+    store: Store, requirements: list[m.RequirementIn], dismissed: list[m.DismissedItems], remove: list[str],
+    field_tables: list[m.FieldTable] | None = None,
+) -> dict[str, Any]:  # fmt: skip
     state = State(store)
     need_phase(store, state, Phase.REQUIREMENTS)
     saved, rejected = [], []
+    from_tables: list[m.RequirementIn] = []
+    for table in field_tables or []:
+        rows, problems = _expand_table(state, table)
+        done = {r.item_id for r in from_tables}
+        from_tables += [r for r in rows if r.item_id not in done]  # ranges may overlap
+        rejected += problems
+        left_out = {"columns": table.ignore_columns, "values": table.no_rule_values}
+        if rows and any(left_out.values()):
+            store.log("table_parts_left_out", f"{table.first_item} to {table.last_item}", left_out)
+    requirements = [*requirements, *from_tables]
     for r in requirements:
         if r.type == "field" and r.field_name:
             item = state.fsd_items.get(r.item_id or "")
@@ -135,13 +196,25 @@ def save_requirements(
             store.delete(m.Requirement, i)
             store.log("requirement_removed", i)
     after = State(store)
-    return {"saved": saved, "rejected": workflow.dump(rejected), "open_items_left": len(after.open_items), "phase": workflow.current_phase(store, after)}
+    phase = workflow.current_phase(store, after)
+    result: dict[str, Any] = {
+        "saved": saved if len(saved) <= 30 else f"{len(saved)} requirements, {saved[0]} to {saved[-1]}",
+        "rejected": workflow.dump(rejected), "open_items_left": len(after.open_items), "phase": phase,
+    }  # fmt: skip
+    if phase == Phase.REQUIREMENTS:  # the next batch comes with the reply, which saves the agent a round trip
+        following = workflow.next_action(store, after)
+        if "untrusted_fsd_text" in following:
+            following.pop("how")  # already in the chat
+        result["next_task"] = {k: v for k, v in following.items() if k not in {"project", "phase", "open_items_left"}}
+    return result
 
 
 def save_question(store: Store, question: m.QuestionIn) -> dict[str, Any]:
     key = store.next_id(m.Question, "Q-")
     store.put(m.Question(id=key, **question.model_dump()))
     store.log("question_saved", key, question.text)
+    if store.setting("phase") == Phase.REQUIREMENTS:
+        return {"saved": key, "next": "Go on with the other items. The user answers all questions when only those are left."}
     return {"saved": key, "next": f"Call request_approval with subject 'question' and id '{key}' so the user can answer."}
 
 

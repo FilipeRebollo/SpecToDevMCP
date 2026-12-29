@@ -196,6 +196,10 @@ class Store:
             (at, action, subject, text, prev, value),
         )
 
+    def logged(self, action: str) -> list[tuple[str, Any]]:
+        rows = self.db.execute("SELECT subject, detail FROM event WHERE action=? ORDER BY seq", (action,))
+        return [(r["subject"], json.loads(r["detail"])) for r in rows]
+
     def log_is_intact(self) -> bool:
         prev = ""
         for r in self.db.execute("SELECT * FROM event ORDER BY seq"):

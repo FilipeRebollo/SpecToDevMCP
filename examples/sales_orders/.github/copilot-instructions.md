@@ -3,7 +3,7 @@
 
 This project is driven by the `dsp-spec-driver` MCP server. It holds the FSD, requirements, decisions, design and tests.
 
-1. Call `get_next_action` first in every session and after every task. Do only the task it returns.
+1. Call `get_next_action` first in every session and after every task, unless the last reply contains `next_task`. Do only that task.
 2. Trust the server over the chat history. Read details with `get_items` instead of remembering them.
 3. Never add anything that is not in the FSD or an approved decision: no labels, texts, audit columns or extra checks.
 4. Record decisions with `save_decision` when they happen.

@@ -108,11 +108,24 @@ class DismissedItems(Strict):
     reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=300)]
 
 
+class FieldTable(Strict):
+    """Turns the rows of an FSD field table into requirements. Every filled column must be named in one of the lists."""
+
+    first_item: str = Field(description="First and last row that you have read, in the same section.")
+    last_item: str
+    name_column: str = Field(description="Column header, exactly as in the item text.")
+    type_columns: list[str] = Field([], max_length=4, description="Joined with a space, such as type and length.")
+    rule_columns: list[str] = Field([], max_length=6, description="Each filled cell also becomes a 'rule' with the cell as its quote.")
+    no_rule_values: list[str] = Field([], max_length=30, description="Cells of rule_columns that state no rule, such as '1:1'.")
+    ignore_columns: list[str] = Field([], max_length=20, description="Columns that ask for nothing. The user sees this list.")
+    skip_items: list[str] = Field([], max_length=100, description="Rows that need another treatment. They stay open.")
+
+
 class QuestionIn(Strict):
     text: Text
     options: list[Annotated[str, StringConstraints(max_length=200)]] = Field([], max_length=6)
     blocking: bool = True
-    affects: list[str] = Field([], max_length=30, description="IDs of FSD items or requirements.")
+    affects: list[str] = Field([], max_length=30, description="IDs of FSD items or requirements. Such items wait for the answer.")
 
 
 class Question(QuestionIn):
