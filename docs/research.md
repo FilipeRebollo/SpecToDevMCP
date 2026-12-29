@@ -199,3 +199,16 @@ Sources:
 - [Anthropic: effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) [read]
 - [Anthropic: writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) [read]
 - [Anthropic: code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) [read]
+
+## Status report
+
+Which measures the report uses, and where the idea comes from. Most sources on status reports are guides by tool vendors, not standards.
+
+| Choice | Reason | Source |
+|---|---|---|
+| Credit only for completed stages | Objective, measurable milestones are better than an opinion about work in progress | [CMS, Earned value measures](https://www.cms.gov/Research-Statistics-Data-and-Systems/CMS-Information-Technology/EarnedValueManagement/Downloads/EV_Measures.pdf), [Oracle, weighted milestones](https://docs.oracle.com/cd/G18296_01/client_help/en_US/using_weighted_milestones_in_the_wbs.htm) |
+| Fixed, printed criteria for health | Ratings stay comparable and are not a matter of taste | [Rebel's Guide to PM](https://rebelsguidetopm.com/?p=40432), [Tempo](https://www.tempo.io/blog/rag-status) |
+| Burn-up instead of burn-down | A separate line for scope makes added requirements visible | [Atlassian](https://wac-cdn-a.atlassian.com/agile/project-management/burn-up-chart), [Aha!](https://www.aha.io/blog/introducing-the-burnup-chart-to-track-the-impact-of-scope-creep) |
+| Coverage from traceability | Requirements with a test divided by all requirements. The report is stricter: the test must have passed | [Modern Requirements](https://www.modernrequirements.com/blogs/requirements-coverage-analysis/) |
+
+The credits of 10, 40, 75 and 100% are a choice of this project, not a standard.

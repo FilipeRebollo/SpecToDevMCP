@@ -175,7 +175,7 @@ async def test_full_delivery(project: Path, person: Person, at_terminal: Any, mo
         at_terminal("y", "")
         cli.approve()
         assert (await s.call("advance_phase"))["phase"] == "release"
-        assert len((await s.call("render_docs"))["files"]) == 8
+        assert len((await s.call("render_docs"))["files"]) == 9
         assert (await s.call("advance_phase"))["phase"] == "done"
 
         # A change in the FSD reopens the right phase and names only what it affects.

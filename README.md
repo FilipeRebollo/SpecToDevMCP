@@ -53,6 +53,29 @@ When the agent asks for a signed approval, open **your own terminal** in the pro
 
 If the FSD changes, register it again. Only what the change affects is reopened.
 
+## Status report
+
+```
+dsp-spec report
+```
+
+This writes `docs/dsp/status_report.html`, one page for a status meeting. It works offline, and you can print it to PDF. No agent is involved, so it costs no tokens. `render_docs` writes it too. See a [sample in the middle of a project](examples/status_report.html) (download it and open it in a browser).
+
+| Part | What it answers |
+|---|---|
+| Progress and health | How much is done, and does anything need action? |
+| Phases | Where are we, and since when? |
+| Since the last report | What changed? Choose the comparison with `--since 2026-12-15` |
+| Stages and progress over time | How many requirements are captured, designed, built and verified? Did the scope grow? |
+| Pending points | What is open, who has to act, and for how long has it been open? |
+| Sections and views | Which parts of the specification and which objects are finished? |
+| Quality and rework | What was right the first time, what was reopened, what was accepted without a test? |
+| Requirements | The full list with its status, with search and filter |
+
+Progress uses fixed credits per requirement: 10% when captured, 40% when designed, 75% when built and 100% when verified. FSD items that nobody has read yet count as 0%. The report prints these rules and the rules for health. It does not judge the schedule, because the project has no target date.
+
+The report quotes your specification. Check who may see it before you share it.
+
 ## Building a view from its node sheet
 
 Each graphical view gets a flow drawing and three tables: the nodes in build order, the output settings, and the output fields. This is part of a real node sheet from the example:

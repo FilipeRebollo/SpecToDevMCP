@@ -49,7 +49,8 @@ src/dsp_spec_driver/
   config.py        names of the Datasphere tools
   agent_files.py   files for Copilot and Claude Code
   validators/      one file per validator
-  render/          node sheets, documents, Mermaid, HTML/SVG diagrams
+  metrics.py       figures of the status report
+  render/          status report, node sheets, documents, Mermaid, HTML/SVG diagrams
 ```
 
 **Dependencies:** `mcp` (2.x, includes `pydantic`), `pyyaml`, `cryptography` (already installed by `mcp`) and `pdfplumber` (tables in PDF files). Python 3.11 or later. Word files are read with the standard library.
@@ -131,7 +132,7 @@ Fifteen tools. All inputs are strict: unknown fields are rejected. Every respons
 | `validate` | optional scope | Failures and warnings |
 | `request_approval` | subject (gate, decision, waiver, question, rules), IDs | Approved, declined, or the command you should run |
 | `advance_phase` | none | New phase, or the list of blockers |
-| `render_docs` | none | Paths of the written files |
+| `render_docs` | none | Paths of the written files, including the status report |
 
 Every failure has the same shape:
 

@@ -204,7 +204,7 @@ def advance_phase() -> str:
 
 @mcp.tool(annotations=WRITE, structured_output=False)
 def render_docs() -> str:
-    """Write all documents and diagrams to docs/dsp from the current state."""
+    """Write all documents, diagrams and the status report (status_report.html) to docs/dsp from the current state."""
     with opened() as store:
         files = render_all(State(store))
         store.log("docs_rendered", "docs/dsp")

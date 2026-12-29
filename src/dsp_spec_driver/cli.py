@@ -7,6 +7,7 @@ import getpass
 import os
 import sys
 import uuid
+from datetime import date
 from pathlib import Path
 
 from .store import STATE_DIR, DriverError, Store, find_project
@@ -114,6 +115,22 @@ def sync(quiet: list[str] | None) -> None:
     store.close()
 
 
+def report(since: str | None) -> None:
+    from .render.documents import render_report
+    from .state import State
+
+    if since:
+        try:
+            since = date.fromisoformat(since).isoformat()
+        except ValueError as error:
+            raise DriverError("Write the date as YYYY-MM-DD.") from error
+    store = Store(find_project())
+    with store.transaction():
+        path = render_report(State(store), since)
+    store.close()
+    print(f"Written: {store.project / path}\nOpen it in a browser. To share it as a PDF, print it from there.")
+
+
 def _printable(text: str) -> str:
     """Drop control characters, so document text cannot change what the terminal shows."""
     return "".join(ch for ch in text if ch == "\n" or ch.isprintable())
@@ -130,6 +147,8 @@ def main() -> None:
     commands.add_parser("approve", help="review and approve what is waiting for you")
     p = commands.add_parser("sync", help="offer only the Datasphere tools named in config.yaml")
     p.add_argument("--quiet-skills", nargs="*", metavar="NAME", help="stop skills from loading by themselves (default: registered guidelines)")
+    p = commands.add_parser("report", help="write the status report for a meeting")
+    p.add_argument("--since", metavar="YYYY-MM-DD", help="compare with the last report up to this day (default: the last one before today)")
     commands.add_parser("usage", help="show where the tokens go")
     p = commands.add_parser("serve", help="run the MCP server (started by the editor)")
     p.add_argument("--project", type=Path, help="project folder, if the editor starts the server elsewhere")
@@ -150,10 +169,12 @@ def main() -> None:
             approve()
         elif a.command == "sync":
             sync(a.quiet_skills)
+        elif a.command == "report":
+            report(a.since)
         elif a.command == "usage":
-            from .usage import report
+            from .usage import report as usage_report
 
-            print(report(Store(find_project())))
+            print(usage_report(Store(find_project())))
         elif a.command == "hook":
             from .hooks import main as hook
 

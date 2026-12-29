@@ -6,10 +6,11 @@ from html import escape
 from pathlib import Path
 
 from .. import models as m
+from ..metrics import build_report, remember
 from ..signing import fingerprint
 from ..state import State
 from ..validators import forward, run_design
-from . import diagram, sheets
+from . import diagram, report, sheets
 from .sheets import table
 
 OUT = Path("docs") / "dsp"
@@ -229,6 +230,16 @@ def technical(state: State) -> str:
     return "\n\n".join(parts) + "\n"
 
 
+def render_report(state: State, since: str | None = None) -> str:
+    """Write only the status report. Needs no agent, so it costs no tokens."""
+    figures = build_report(state, since)
+    path = OUT / "status_report.html"
+    (state.store.project / OUT).mkdir(parents=True, exist_ok=True)
+    (state.store.project / path).write_text(report.status_report(state, figures), encoding="utf-8", newline="\n")
+    remember(state, figures)
+    return path.as_posix()
+
+
 def render_all(state: State) -> list[str]:
     folder = state.store.project / OUT
     folder.mkdir(parents=True, exist_ok=True)
@@ -244,4 +255,4 @@ def render_all(state: State) -> list[str]:
     }
     for name, text in files.items():
         (folder / name).write_text(text, encoding="utf-8", newline="\n")
-    return [(OUT / name).as_posix() for name in files]
+    return [render_report(state), *((OUT / name).as_posix() for name in files)]
